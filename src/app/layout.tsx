@@ -11,7 +11,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://batmantechlab.com"
+    process.env.SITE_URL || "https://batmantechlab.com"
   ),
   title: {
     default:
@@ -88,7 +88,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Batman Tech Lab",
               url:
-                process.env.NEXT_PUBLIC_SITE_URL || "https://batmantechlab.com",
+                process.env.SITE_URL || "https://batmantechlab.com",
               description:
                 "Batman Tech Lab provides all types of IT services and customized software solutions — web development, e-commerce platforms, SaaS products, and digital tools for businesses.",
               knowsAbout: [
