@@ -1,24 +1,17 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.SITE_URL || "https://batmantechlab.com";
-
-  const projectPages = PROJECTS.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
+  const lastModified = new Date();
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...projectPages,
+    { url: SITE.url, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE.url}/projects`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    ...PROJECTS.map((p) => ({
+      url: `${SITE.url}/projects/${p.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

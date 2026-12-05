@@ -5,69 +5,103 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-white text-slate-900;
+    @apply bg-white text-ink-900;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink-950;
   }
 
   ::selection {
-    @apply bg-indigo-100 text-indigo-900;
+    @apply bg-brand-100 text-brand-900;
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-slate-50;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-400;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-marquee {
+      animation: none;
+    }
   }
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600;
-    background-size: 200% auto;
-    animation: gradient-x 8s ease infinite;
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
 
-  .card {
-    @apply bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300;
+  .section {
+    @apply py-24 md:py-32;
   }
 
-  .card-elevated {
-    @apply bg-white border border-slate-100 shadow-md hover:shadow-lg transition-all duration-300;
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
   }
 
-  .section-padding {
-    @apply py-24 md:py-32 px-4 sm:px-6 lg:px-8;
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-brand-500;
   }
 
-  .section-alt {
-    @apply bg-slate-50;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300;
   }
 
-  .container-tight {
-    @apply max-w-6xl mx-auto;
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-[0_8px_24px_-8px_rgba(37,88,235,0.6)] hover:bg-brand-700 hover:shadow-[0_12px_28px_-8px_rgba(37,88,235,0.7)];
   }
 
-  .accent-dot {
-    @apply w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0;
+  .btn-dark {
+    @apply btn bg-ink-950 text-white hover:bg-ink-800;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink-200 bg-white text-ink-900 hover:border-ink-300 hover:bg-ink-50;
+  }
+
+  .btn-ghost-light {
+    @apply btn border border-white/15 text-white hover:bg-white/10;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .grid-bg-dark {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+  .mask-fade-b {
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 40%, transparent 100%);
   }
 }

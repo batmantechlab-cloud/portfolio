@@ -1,82 +1,70 @@
-"use client";
-
-import { MapPin } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
-import SectionHeading from "./SectionHeading";
-import Counter from "./Counter";
-import { STATS } from "@/lib/data";
+import { ShieldCheck } from "lucide-react";
+import { TECH_STACK, VALUES } from "@/lib/data";
+import { Reveal, Stagger, StaggerItem } from "./motion";
 
 export default function About() {
   return (
-    <section id="about" className="section-padding">
-      <div className="container-tight">
-        <SectionHeading
-          label="About"
-          title="What Batman Tech Lab does"
-        />
-
-        <div className="grid md:grid-cols-5 gap-12 md:gap-16 items-start">
-          <div className="md:col-span-3 space-y-6">
-            <AnimateOnScroll>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                Batman Tech Lab is an IT service provider specializing in{" "}
-                <span className="text-slate-900 font-medium">
-                  customized software solutions and product development
-                </span>
-                . From simple business websites to complex e-commerce platforms
-                and SaaS applications — Batman Tech Lab handles all types of
-                software and IT service needs.
+    <section id="about" className="section">
+      <div className="container-site grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div>
+          <Reveal>
+            <p className="eyebrow">About us</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-[2.6rem] text-balance">
+              A dependable technology partner for growing businesses
+            </h2>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-600">
+              <p>
+                Batman Tech Lab is a software development company based in
+                Tamil Nadu, working with clients across India and abroad. We
+                build custom websites, e-commerce platforms and SaaS products
+                that turn complex requirements into simple, reliable software.
               </p>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll delay={0.1}>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                The services cover{" "}
-                <span className="text-slate-900 font-medium">
-                  web development, mobile-friendly applications, e-commerce
-                  solutions, digital products,
-                </span>{" "}
-                and{" "}
-                <span className="text-slate-900 font-medium">
-                  SEO & performance optimization
-                </span>
-                . Built on modern technologies like React, Next.js, TypeScript,
-                and Node.js — every project is delivered with clean code and
-                professional quality.
+              <p>
+                Our clients include a century-old B2B supplier in the United States, a
+                precision manufacturing company, a leading tuition centre and
+                fast-growing startups.
               </p>
-            </AnimateOnScroll>
+            </div>
+          </Reveal>
 
-            <AnimateOnScroll delay={0.2}>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                Whether it&apos;s a B2B procurement platform, a personalized
-                recommendation engine, an educational portal, or premium UI
-                templates — Batman Tech Lab turns complex business requirements
-                into simple, high-performing software that gets results.
+          <Reveal delay={0.24}>
+            <div className="mt-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">
+                Technologies we use
               </p>
-            </AnimateOnScroll>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {TECH_STACK.map((t) => (
+                  <li
+                    key={t}
+                    className="rounded-full border border-ink-100 bg-white px-3.5 py-1.5 text-sm font-medium text-ink-700"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
 
-            <AnimateOnScroll delay={0.3}>
-              <div className="flex items-center gap-2 text-slate-500 pt-2">
-                <MapPin size={16} className="text-indigo-600" />
-                <span>Karur, Tamil Nadu, India</span>
-              </div>
-            </AnimateOnScroll>
-          </div>
-
-          <div className="md:col-span-2 space-y-6">
-            {STATS.map((stat, i) => (
-              <AnimateOnScroll key={stat.label} delay={i * 0.15} direction="right">
-                <div className="card rounded-xl p-6">
-                  <div className="text-4xl font-bold gradient-text mb-1">
-                    <Counter target={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-sm text-slate-500 font-medium">
-                    {stat.label}
-                  </div>
-                </div>
-              </AnimateOnScroll>
+        <div>
+          <Stagger className="grid gap-4 sm:grid-cols-2">
+            {VALUES.map((v) => (
+              <StaggerItem
+                key={v.title}
+                className="rounded-3xl border border-ink-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.3)]"
+              >
+                <ShieldCheck size={22} className="text-brand-600" strokeWidth={1.75} />
+                <h3 className="mt-5 text-base font-semibold">{v.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+                  {v.description}
+                </p>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </div>
     </section>

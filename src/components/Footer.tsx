@@ -1,73 +1,83 @@
-"use client";
-
-import { ArrowUp, Mail, MessageCircle } from "lucide-react";
-import { SOCIAL_LINKS, NAV_LINKS } from "@/lib/data";
+import Link from "next/link";
+import { Mail, MessageCircle } from "lucide-react";
+import { PROJECTS, SERVICES } from "@/lib/data";
+import { SITE, WHATSAPP_MESSAGE } from "@/lib/site";
+import Logo from "./Logo";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
-      <div className="container-tight px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-center md:text-left">
-            <a
-              href="#"
-              className="text-xl font-bold tracking-tight text-slate-900 hover:text-indigo-600 transition-colors"
-            >
-              Batman Tech Lab<span className="text-indigo-600">.</span>
-            </a>
-            <p className="text-sm text-slate-400 mt-1">
-              Customized Software Solutions & Product Development
-            </p>
-          </div>
-
-          <nav className="flex flex-wrap justify-center gap-6">
-            {NAV_LINKS.map((link) => (
+    <footer className="bg-ink-950 text-ink-300">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Logo light />
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-400">
+            {SITE.tagline}. Websites, e-commerce, SaaS and business software,
+            built in {SITE.region}, India.
+          </p>
+          <div className="mt-6 flex gap-2">
+            {[
+              { href: `mailto:${SITE.email}`, label: "Email", icon: Mail },
+              { href: WHATSAPP_MESSAGE, label: "WhatsApp", icon: MessageCircle },
+            ].map(({ href, label, icon: Icon }) => (
               <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-slate-400 hover:text-slate-700 transition-colors"
+                key={label}
+                href={href}
+                aria-label={label}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition-colors hover:border-white/30 hover:text-white"
               >
-                {link.label}
+                <Icon size={16} />
               </a>
             ))}
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a
-              href={`mailto:${SOCIAL_LINKS.email}`}
-              className="text-slate-400 hover:text-indigo-600 transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={18} />
-            </a>
-            <a
-              href={`${SOCIAL_LINKS.whatsapp}?text=Hi%20Batman%20Tech%20Lab,%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-indigo-600 transition-colors"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle size={18} />
-            </a>
-            <span className="w-px h-5 bg-slate-200" />
-            <a
-              href="#"
-              className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-200 transition-all"
-              aria-label="Back to top"
-            >
-              <ArrowUp size={16} />
-            </a>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-200 text-center">
-          <p className="text-xs text-slate-400">
-            &copy; {currentYear} Batman Tech Lab. Crafted with precision.
-          </p>
+        <FooterCol title="Services">
+          {SERVICES.slice(0, 5).map((s) => (
+            <li key={s.title}>
+              <Link href="/#services" className="hover:text-white">
+                {s.title}
+              </Link>
+            </li>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="Work">
+          {PROJECTS.slice(0, 5).map((p) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}`} className="hover:text-white">
+                {p.title}
+              </Link>
+            </li>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="Company">
+          <li><Link href="/#about" className="hover:text-white">About</Link></li>
+          <li><Link href="/#process" className="hover:text-white">Process</Link></li>
+          <li><Link href="/projects" className="hover:text-white">All projects</Link></li>
+          <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
+        </FooterCol>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-site flex flex-col justify-between gap-3 py-6 text-xs text-ink-500 sm:flex-row">
+          <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+          <p>{SITE.region}, India</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold !text-white">{title}</h3>
+      <ul className="mt-5 space-y-3 text-sm transition-colors">{children}</ul>
+    </div>
   );
 }

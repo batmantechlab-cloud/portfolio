@@ -1,37 +1,53 @@
-"use client";
-
-import AnimateOnScroll from "./AnimateOnScroll";
-
-interface SectionHeadingProps {
-  label: string;
-  title: string;
-  description?: string;
-}
+import { Reveal } from "./motion";
 
 export default function SectionHeading({
-  label,
+  eyebrow,
   title,
   description,
-}: SectionHeadingProps) {
+  align = "left",
+  dark = false,
+  children,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  description?: string;
+  align?: "left" | "center";
+  dark?: boolean;
+  children?: React.ReactNode;
+}) {
+  const center = align === "center";
   return (
-    <div className="text-center mb-16 md:mb-20">
-      <AnimateOnScroll>
-        <span className="inline-block text-sm font-semibold tracking-widest uppercase text-indigo-600 mb-4">
-          {label}
-        </span>
-      </AnimateOnScroll>
-      <AnimateOnScroll delay={0.1}>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 text-balance">
-          {title}
-        </h2>
-      </AnimateOnScroll>
-      {description && (
-        <AnimateOnScroll delay={0.2}>
-          <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto text-balance">
-            {description}
-          </p>
-        </AnimateOnScroll>
-      )}
+    <div
+      className={`mb-14 flex flex-col gap-6 md:mb-16 ${
+        center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"
+      }`}
+    >
+      <div className={center ? "max-w-2xl" : "max-w-2xl"}>
+        <Reveal>
+          <p className={`eyebrow ${dark ? "!text-brand-300" : ""}`}>{eyebrow}</p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <h2
+            className={`mt-4 text-3xl font-bold leading-tight sm:text-[2.6rem] text-balance ${
+              dark ? "!text-white" : ""
+            }`}
+          >
+            {title}
+          </h2>
+        </Reveal>
+        {description && (
+          <Reveal delay={0.16}>
+            <p
+              className={`mt-5 text-lg leading-relaxed text-pretty ${
+                dark ? "text-ink-300" : "text-ink-600"
+              }`}
+            >
+              {description}
+            </p>
+          </Reveal>
+        )}
+      </div>
+      {children && <Reveal delay={0.2}>{children}</Reveal>}
     </div>
   );
 }

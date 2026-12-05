@@ -1,249 +1,233 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { motion } from "framer-motion";
-import {
-  Send,
-  Mail,
-  MessageCircle,
-  MapPin,
-  CheckCircle,
-  Loader2,
-  ArrowRight,
-} from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
-import SectionHeading from "./SectionHeading";
-import { SOCIAL_LINKS } from "@/lib/data";
+import { useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { SITE, WHATSAPP_MESSAGE } from "@/lib/site";
+import { Reveal } from "./motion";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+const EMPTY = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState<Status>("idle");
+
+  const update =
+    (key: keyof typeof EMPTY) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
+        body: JSON.stringify(form),
       });
-
-      if (res.ok) {
-        setStatus("sent");
-        setFormState({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setStatus("idle"), 5000);
-      } else {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 3000);
-      }
+      if (!res.ok) throw new Error();
+      setStatus("sent");
+      setForm(EMPTY);
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 3000);
     }
   };
 
-  const contactActions = [
+  const channels = [
     {
       icon: Mail,
-      label: "Email Us",
-      description: "Send an email — get a response within 24 hours",
-      href: `mailto:${SOCIAL_LINKS.email}`,
-      color: "bg-indigo-50 border-indigo-100 text-indigo-600",
-      hoverColor: "hover:bg-indigo-100",
+      label: "Email",
+      value: SITE.email,
+      href: `mailto:${SITE.email}`,
     },
     {
       icon: MessageCircle,
-      label: "Chat on WhatsApp",
-      description: "Quick response — message directly on WhatsApp",
-      href: `${SOCIAL_LINKS.whatsapp}?text=Hi%20Batman%20Tech%20Lab,%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project.`,
-      color: "bg-emerald-50 border-emerald-100 text-emerald-600",
-      hoverColor: "hover:bg-emerald-100",
+      label: "WhatsApp",
+      value: SITE.phone,
+      href: WHATSAPP_MESSAGE,
+    },
+    {
+      icon: MapPin,
+      label: "Location",
+      value: `${SITE.region}, India`,
     },
   ];
 
   return (
-    <section id="contact" className="section-padding">
-      <div className="container-tight">
-        <SectionHeading
-          label="Contact"
-          title="Let's build something great"
-          description="Have a project in mind? Batman Tech Lab would love to hear about it. Reach out through any channel — typically responds within 24 hours."
-        />
+    <section id="contact" className="section bg-ink-50/60">
+      <div className="container-site grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div>
+          <Reveal>
+            <p className="eyebrow">Contact</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-[2.6rem] text-balance">
+              Let&apos;s talk about your project
+            </h2>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-5 text-lg leading-relaxed text-ink-600">
+              Share a few details and we&apos;ll get back to you within 24 hours
+              with questions, ideas and an estimate. No obligation.
+            </p>
+          </Reveal>
 
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-          <div className="lg:col-span-2 space-y-4">
-            {contactActions.map((action, i) => {
-              const Icon = action.icon;
+          <ul className="mt-10 space-y-3">
+            {channels.map((c, i) => {
+              const Icon = c.icon;
+              const inner = (
+                <>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-100 bg-white text-brand-600">
+                    <Icon size={18} />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-medium text-ink-500">{c.label}</span>
+                    <span className="block text-[15px] font-semibold text-ink-950">{c.value}</span>
+                  </span>
+                </>
+              );
               return (
-                <AnimateOnScroll key={action.label} delay={i * 0.1}>
-                  <a
-                    href={action.href}
-                    target={action.href.startsWith("mailto") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                    className={`group flex items-center gap-4 p-4 rounded-xl border ${action.color} ${action.hoverColor} transition-all duration-300`}
-                  >
-                    <div className="w-11 h-11 rounded-lg bg-white/80 flex items-center justify-center flex-shrink-0 shadow-sm">
-                      <Icon size={20} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-semibold text-slate-900">
-                        {action.label}
-                      </div>
-                      <div className="text-xs text-slate-500 mt-0.5">
-                        {action.description}
-                      </div>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      className="text-slate-300 group-hover:text-slate-500 group-hover:translate-x-1 transition-all flex-shrink-0"
-                    />
-                  </a>
-                </AnimateOnScroll>
+                <Reveal as="li" key={c.label} delay={0.2 + i * 0.06}>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-white"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-4 p-2">{inner}</div>
+                  )}
+                </Reveal>
               );
             })}
-
-            <AnimateOnScroll delay={0.4}>
-              <div className="flex items-center gap-2 text-slate-500 pt-2 pl-1">
-                <MapPin size={15} className="text-indigo-600 flex-shrink-0" />
-                <span className="text-sm">Karur, Tamil Nadu, India</span>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll delay={0.5}>
-              <div className="mt-4 p-5 bg-indigo-50 border border-indigo-100 rounded-xl">
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  <span className="text-slate-900 font-medium">
-                    Prefer a quick chat?
-                  </span>{" "}
-                  Hit the WhatsApp button above — Batman Tech Lab responds
-                  as soon as possible.
-                </p>
-              </div>
-            </AnimateOnScroll>
-          </div>
-
-          <AnimateOnScroll className="lg:col-span-3" direction="right">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-slate-700 mb-2"
-                  >
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    required
-                    value={formState.name}
-                    onChange={(e) =>
-                      setFormState({ ...formState, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-slate-700 mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    value={formState.email}
-                    onChange={(e) =>
-                      setFormState({ ...formState, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-slate-700 mb-2"
-                >
-                  Subject
-                </label>
-                <input
-                  id="subject"
-                  type="text"
-                  required
-                  value={formState.subject}
-                  onChange={(e) =>
-                    setFormState({ ...formState, subject: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
-                  placeholder="What's this about?"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-slate-700 mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={formState.message}
-                  onChange={(e) =>
-                    setFormState({ ...formState, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all resize-none"
-                  placeholder="Describe your project..."
-                />
-              </div>
-
-              <motion.button
-                type="submit"
-                disabled={status === "sending" || status === "sent"}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {status === "sending" && (
-                  <>
-                    <Loader2 size={16} className="animate-spin" />
-                    Sending...
-                  </>
-                )}
-                {status === "sent" && (
-                  <>
-                    <CheckCircle size={16} />
-                    Sent Successfully!
-                  </>
-                )}
-                {status === "error" && "Failed — try again"}
-                {status === "idle" && (
-                  <>
-                    <Send size={16} />
-                    Send Message
-                  </>
-                )}
-              </motion.button>
-            </form>
-          </AnimateOnScroll>
+          </ul>
         </div>
+
+        <Reveal delay={0.1}>
+          <div className="relative rounded-3xl border border-ink-100 bg-white p-7 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.3)] sm:p-10">
+            <AnimatePresence mode="wait">
+              {status === "sent" ? (
+                <motion.div
+                  key="sent"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex min-h-[420px] flex-col items-center justify-center text-center"
+                >
+                  <CheckCircle2 size={48} className="text-emerald-500" strokeWidth={1.5} />
+                  <h3 className="mt-5 text-2xl font-semibold">Thank you!</h3>
+                  <p className="mt-2 max-w-sm text-ink-600">
+                    Your message has been sent. We&apos;ll be in touch within 24 hours.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="btn-outline mt-8"
+                  >
+                    Send another message
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-2 block text-sm font-medium text-ink-800">Name</span>
+                      <input
+                        required
+                        name="name"
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={update("name")}
+                        className="field"
+                        placeholder="Your name"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-2 block text-sm font-medium text-ink-800">Email</span>
+                      <input
+                        required
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={update("email")}
+                        className="field"
+                        placeholder="you@company.com"
+                      />
+                    </label>
+                  </div>
+                  <label className="block">
+                    <span className="mb-2 block text-sm font-medium text-ink-800">Subject</span>
+                    <input
+                      required
+                      name="subject"
+                      value={form.subject}
+                      onChange={update("subject")}
+                      className="field"
+                      placeholder="e.g. New e-commerce website"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-sm font-medium text-ink-800">
+                      Project details
+                    </span>
+                    <textarea
+                      required
+                      name="message"
+                      rows={5}
+                      value={form.message}
+                      onChange={update("message")}
+                      className="field resize-none"
+                      placeholder="Tell us about your business, goals and timeline…"
+                    />
+                  </label>
+
+                  {status === "error" && (
+                    <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                      Something went wrong. Please try again or email us at {SITE.email}.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="btn-primary group w-full disabled:opacity-70"
+                  >
+                    {status === "sending" ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" /> Sending…
+                      </>
+                    ) : (
+                      <>
+                        Send message
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        />
+                      </>
+                    )}
+                  </button>
+                  <p className="text-center text-xs text-ink-500">
+                    We reply within 24 hours. Your details are never shared.
+                  </p>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

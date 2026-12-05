@@ -1,137 +1,155 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ExternalLink, MessageCircle } from "lucide-react";
-import TextReveal from "./TextReveal";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { PROJECTS, STATS } from "@/lib/data";
+import { Counter, EASE, MaskedLines } from "./motion";
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
 
 export default function Hero() {
+  const featured = PROJECTS.slice(0, 5);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-indigo-50/60 via-white to-white">
-      {/* Animated decorative orbs */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-gradient-to-br from-indigo-200/40 to-violet-200/40 rounded-full blur-[100px]"
-      />
-      <motion.div
-        animate={{
-          scale: [1.2, 1, 1.2],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] bg-gradient-to-br from-cyan-200/30 to-indigo-200/30 rounded-full blur-[100px]"
+    <section className="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <div aria-hidden className="grid-bg mask-fade-b absolute inset-0" />
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-100/50 blur-[120px]"
       />
 
-      {/* Floating geometric shapes */}
-      <motion.div
-        animate={{ y: [-10, 10, -10], rotate: [0, 5, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 right-[15%] w-16 h-16 border-2 border-indigo-200/50 rounded-2xl hidden lg:block"
-      />
-      <motion.div
-        animate={{ y: [10, -10, 10], rotate: [0, -5, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-1/3 left-[12%] w-10 h-10 bg-indigo-100/60 rounded-full hidden lg:block"
-      />
-      <motion.div
-        animate={{ y: [-15, 5, -15], rotate: [0, 10, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[20%] left-[20%] w-6 h-6 bg-violet-200/50 rounded-lg hidden lg:block"
-      />
+      <div className="container-site relative grid items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <motion.p {...fadeUp(0)} className="eyebrow">
+            Software development company
+          </motion.p>
 
-      <div className="relative z-10 container-tight px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium mb-8">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Available for new projects
-          </span>
-        </motion.div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
-          <TextReveal
-            text="Batman Tech Lab"
-            className="gradient-text"
-            delay={0.2}
-          />
-          <br />
-          <TextReveal
-            text="Customized Software Solutions"
-            className="text-slate-500 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold"
-            delay={0.6}
-            staggerDelay={0.03}
-          />
-          <br />
-          <TextReveal
-            text="& Product Development"
-            className="text-slate-500 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold"
-            delay={0.9}
-            staggerDelay={0.03}
-          />
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto mb-10 text-balance"
-        >
-          Batman Tech Lab provides end-to-end IT services — web development,
-          e-commerce platforms, SaaS products, and customized software for
-          businesses of all sizes.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <motion.a
-            href="#projects"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-200 hover:shadow-xl hover:shadow-indigo-300 transition-all duration-300"
-          >
-            View Our Work
-            <ExternalLink
-              size={16}
-              className="group-hover:translate-x-0.5 transition-transform"
+          <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.05] sm:text-6xl lg:text-[4.25rem]">
+            <MaskedLines
+              delay={0.1}
+              lines={[
+                "We build software",
+                <>
+                  that <span className="text-brand-600">grows</span> your
+                </>,
+                "business.",
+              ]}
             />
-          </motion.a>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-slate-300 text-slate-700 font-medium hover:border-slate-400 hover:text-slate-900 transition-all duration-300"
+          </h1>
+
+          <motion.p
+            {...fadeUp(0.5)}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 text-pretty"
           >
-            <MessageCircle size={16} />
-            Get In Touch
-          </motion.a>
+            Batman Tech Lab designs and develops custom websites, e-commerce
+            platforms and SaaS products for growing businesses, built with
+            modern technology and SEO in mind from day one.
+          </motion.p>
+
+          <motion.div {...fadeUp(0.65)} className="mt-9 flex flex-wrap gap-3">
+            <Link href="/#contact" className="btn-primary group">
+              Start your project
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+            <Link href="/projects" className="btn-outline">
+              View our work
+            </Link>
+          </motion.div>
+
+          <motion.dl
+            {...fadeUp(0.8)}
+            className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-ink-100 border-t border-ink-100 pt-8"
+          >
+            {STATS.map((s) => (
+              <div key={s.label} className="px-4 first:pl-0">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-3xl font-bold text-ink-950">
+                  <Counter value={s.value} suffix={s.suffix} />
+                </dd>
+                <dd className="mt-1 text-xs font-medium text-ink-500 sm:text-sm">
+                  {s.label}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+
+        {/* Recent work panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 40, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
+          className="relative"
+        >
+          <div className="rounded-3xl border border-ink-100 bg-white/80 p-2 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)] backdrop-blur">
+            <div className="rounded-[20px] border border-ink-100 bg-white">
+              <div className="flex items-center justify-between border-b border-ink-100 px-6 py-4">
+                <span className="text-sm font-semibold text-ink-950">Recent projects</span>
+                <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  </span>
+                  Live
+                </span>
+              </div>
+              <ul>
+                {featured.map((p, i) => (
+                  <motion.li
+                    key={p.slug}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.7, delay: 0.7 + i * 0.1, ease: EASE }}
+                  >
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="group flex items-center gap-4 border-b border-ink-100 px-6 py-4 transition-colors last:border-0 hover:bg-ink-50"
+                    >
+                      <span
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-display text-sm font-bold text-white"
+                        style={{ backgroundColor: p.accent }}
+                      >
+                        {p.title.charAt(0)}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-ink-950">
+                          {p.title}
+                        </span>
+                        <span className="block text-xs text-ink-500">{p.category}</span>
+                      </span>
+                      <ArrowUpRight
+                        size={16}
+                        className="text-ink-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-950"
+                      />
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.2, ease: EASE }}
+            className="absolute -bottom-12 -left-6 hidden items-center gap-3 rounded-2xl border border-ink-100 bg-white px-4 py-3 shadow-xl sm:flex"
+          >
+            <CheckCircle2 size={20} className="text-brand-600" />
+            <span className="text-sm">
+              <span className="block font-semibold text-ink-950">SEO-ready builds</span>
+              <span className="block text-xs text-ink-500">Fast, indexable, mobile-first</span>
+            </span>
+          </motion.div>
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-        aria-label="Scroll to about"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <ArrowDown size={20} />
-        </motion.div>
-      </motion.a>
     </section>
   );
 }

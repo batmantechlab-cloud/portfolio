@@ -1,25 +1,23 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
+import Industries from "@/components/Industries";
 import Services from "@/components/Services";
+import Work from "@/components/Work";
+import Process from "@/components/Process";
+import About from "@/components/About";
+import CtaBand from "@/components/CtaBand";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Services />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Industries />
+      <Services />
+      <Work />
+      <Process />
+      <About />
+      <CtaBand />
+      <Contact />
     </>
   );
 }

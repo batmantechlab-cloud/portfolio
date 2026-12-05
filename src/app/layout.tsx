@@ -1,63 +1,57 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import ScrollProgress from "@/components/ScrollProgress";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { MotionProvider } from "@/components/motion";
+import { SERVICES } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
-const inter = Inter({
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-display",
   display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 
+const TITLE = `${SITE.name} | ${SITE.tagline}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.SITE_URL || "https://batmantechlab.com"
-  ),
-  title: {
-    default:
-      "Batman Tech Lab — Customized Software Solutions & Product Development",
-    template: "%s | Batman Tech Lab",
-  },
-  description:
-    "Batman Tech Lab provides all types of IT services and customized software solutions — web development, e-commerce platforms, SaaS products, and digital tools for businesses across industries.",
+  metadataBase: new URL(SITE.url),
+  title: { default: TITLE, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
   keywords: [
-    "Customized Software Solutions",
-    "Product Development",
-    "IT Services",
-    "Web Development",
-    "Next.js Development",
-    "React Development",
-    "E-Commerce Development",
-    "Shopify Development",
-    "Software Development Company",
-    "Frontend Development",
-    "Backend Development",
-    "TypeScript",
-    "Tailwind CSS",
-    "Node.js",
-    "B2B E-Commerce",
-    "SaaS Development",
-    "Karur",
-    "Tamil Nadu",
-    "India",
-    "Web Application Development",
-    "Batman Tech Lab",
+    "software development company",
+    "custom software development",
+    "web development company",
+    "e-commerce development",
+    "B2B e-commerce development",
+    "SaaS development",
+    "Next.js development",
+    "React development",
+    "website development Tamil Nadu",
+    "software company Tamil Nadu",
+    "SEO services",
+    SITE.name,
   ],
-  authors: [{ name: "Batman Tech Lab" }],
-  creator: "Batman Tech Lab",
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: "Batman Tech Lab",
-    title: "Batman Tech Lab — Customized Software Solutions & Product Development",
-    description:
-      "Batman Tech Lab provides all types of IT services — customized software solutions, web development, e-commerce, and product development for businesses.",
+    locale: "en_IN",
+    url: "/",
+    siteName: SITE.name,
+    title: TITLE,
+    description: SITE.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Batman Tech Lab — Customized Software Solutions & Product Development",
-    description:
-      "Batman Tech Lab provides all types of IT services and customized software solutions for businesses.",
+    title: TITLE,
+    description: SITE.description,
   },
   robots: {
     index: true,
@@ -70,57 +64,75 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  formatDetection: { telephone: false },
   verification: {
     google: "HVtfN2MFrRx9G1xXNkiKUSw8hl7w7oVFFLRAEdV6zMs",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/icon`,
+      image: `${SITE.url}/opengraph-image`,
+      description: SITE.description,
+      email: SITE.email,
+      telephone: SITE.phone,
+      priceRange: "₹₹",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: SITE.region,
+        addressCountry: SITE.country,
+      },
+      areaServed: ["IN", "Worldwide"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Software development services",
+        itemListElement: SERVICES.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.description },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      publisher: { "@id": `${SITE.url}/#organization` },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <head>
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Batman Tech Lab",
-              url:
-                process.env.SITE_URL || "https://batmantechlab.com",
-              description:
-                "Batman Tech Lab provides all types of IT services and customized software solutions — web development, e-commerce platforms, SaaS products, and digital tools for businesses.",
-              knowsAbout: [
-                "Web Development",
-                "Next.js",
-                "React",
-                "E-Commerce",
-                "TypeScript",
-                "Node.js",
-                "Tailwind CSS",
-                "Shopify",
-                "SEO",
-              ],
-              sameAs: [
-                "https://www.linkedin.com/in/sathish-kumar-s-17861425a/",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Karur",
-                addressRegion: "Tamil Nadu",
-                addressCountry: "IN",
-              },
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="font-sans antialiased">
-        <ScrollProgress />
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

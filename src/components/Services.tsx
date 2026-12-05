@@ -1,39 +1,46 @@
-"use client";
-
-import AnimateOnScroll from "./AnimateOnScroll";
-import SectionHeading from "./SectionHeading";
+import { Check } from "lucide-react";
 import { SERVICES } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
+import { Stagger, StaggerItem } from "./motion";
 
 export default function Services() {
   return (
-    <section id="services" className="section-padding section-alt">
-      <div className="container-tight">
+    <section id="services" className="section">
+      <div className="container-site">
         <SectionHeading
-          label="Services"
-          title="What Batman Tech Lab offers"
-          description="All types of IT services and software solutions — from websites and e-commerce to SaaS products and digital tools. Everything a business needs to succeed online."
+          eyebrow="Services"
+          title="Everything you need to build and grow online"
+          description="From your first website to a full SaaS platform, one team handles design, development, launch and SEO."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((service, i) => {
+        <Stagger className="grid gap-px overflow-hidden rounded-3xl border border-ink-100 bg-ink-100 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service) => {
             const Icon = service.icon;
             return (
-              <AnimateOnScroll key={service.title} delay={i * 0.08}>
-                <div className="group h-full card rounded-2xl p-6 sm:p-8 hover:-translate-y-1">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mb-5 group-hover:bg-indigo-100 transition-colors">
-                    <Icon size={22} className="text-indigo-600" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-              </AnimateOnScroll>
+              <StaggerItem
+                as="article"
+                key={service.title}
+                className="group relative bg-white p-8 transition-colors duration-500 hover:bg-ink-50/70"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-ink-100 bg-white text-brand-600 shadow-sm transition-all duration-500 group-hover:-translate-y-1 group-hover:border-brand-200 group-hover:shadow-md">
+                  <Icon size={22} strokeWidth={1.75} />
+                </span>
+                <h3 className="mt-6 text-lg font-semibold">{service.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+                  {service.description}
+                </p>
+                <ul className="mt-6 space-y-2">
+                  {service.points.map((point) => (
+                    <li key={point} className="flex items-center gap-2 text-sm text-ink-700">
+                      <Check size={14} className="text-brand-600" strokeWidth={2.5} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
